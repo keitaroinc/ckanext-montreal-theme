@@ -30,17 +30,18 @@
       <section id="content" class="font-open-sans leading-relaxed container">
         {% block section %}
           {% block flash %}
-            <div class="flash-messages">
-              {#
-              {% block flash_inner %}
-                {% for message in h.flash.pop_messages() | list %}
-                  <div class="alert fade in {{ message.category }}">
+            {% set flash_messages = h.get_flashed_messages(with_categories=true) %}
+            {% if flash_messages %}
+            <div class="flash-messages container mx-auto px-gutter pt-6">
+              {% block flash_inner scoped %}
+                {% for category, message in flash_messages %}
+                  <div class="alert fade show {{ category }}" role="alert">
                     {{ h.literal(message) }}
                   </div>
                 {% endfor %}
               {% endblock %}
-              #}
             </div>
+            {% endif %}
           {% endblock %}
 
           {% block toolbar %}

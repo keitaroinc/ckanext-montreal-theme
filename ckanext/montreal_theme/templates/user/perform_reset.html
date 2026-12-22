@@ -1,0 +1,32 @@
+{% ckan_extends %}
+{% import "macros/form.html" as form %}
+
+{#
+  Same form as core, with the password policy (ckanext-password-policy) shown
+  under the password field so users know the rules before submitting.
+#}
+{% block form %}
+  <form action="" method="post">
+    {{ h.csrf_input() }}
+    {{ form.errors(error_summary) }}
+    {% if user_dict['state'] == 'pending' %}
+      <p>{{ _('You can also change username. It can not be modified later.') }}</p>
+      {{ form.input("name", id="field-name", label=_("Username"), type="text", value=user_dict["name"],
+         error='', attrs={'autocomplete': 'no', 'class': 'form-control control-medium'}, classes=["form-group"]) }}
+    {% endif %}
+    {% call form.input("password1", id="field-password", label=_("Password"), type="password", value='', error='',
+         attrs={'autocomplete': 'new-password', 'class': 'form-control control-medium', 'aria-describedby': 'field-password-help'},
+         classes=["form-group"]) %}
+      <small id="field-password-help" class="form-text text-muted">
+        {{ _('Your password must be 12 characters or longer and contain uppercase, lowercase, digit and special character') }}
+      </small>
+    {% endcall %}
+    {{ form.input("password2", id="field-confirm-password", label=_("Confirm"), type="password", value='', error='',
+       attrs={'autocomplete': 'new-password', 'class': 'form-control control-medium'}, classes=["form-group"]) }}
+    <div class="form-actions">
+      {% block form_button %}
+      <button class="btn btn-primary" type="submit" name="save">{{ _("Update Password") }}</button>
+      {% endblock %}
+    </div>
+  </form>
+{% endblock %}
